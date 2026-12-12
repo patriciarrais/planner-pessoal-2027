@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<script>window.PWA=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);</script>
+<script>window.PWA=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);if(window.PWA)document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://www.gstatic.com https://apis.google.com; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src \'self\' data: blob: https://*.googleusercontent.com; connect-src \'self\' https://*.googleapis.com https://www.gstatic.com https://apis.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src \'self\'; manifest-src \'self\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'">');</script><meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FBFAF7"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planner 2027</title>
@@ -53,7 +53,7 @@ h1{font:500 clamp(34px,4vw,48px)/1.05 "Bodoni Moda",serif;margin:0}
 .card>h2{background:var(--bd)}
 .task{display:flex;gap:8px;align-items:center}
 .task input[type=text]{flex:1}
-input[type=text],input[type=number],textarea,select{border:0;border-bottom:1px solid var(--linha);background:transparent;padding:8px 2px;font-size:16px;width:100%}
+input[type=text],input[type=password],input[type=number],textarea,select{border:0;border-bottom:1px solid var(--linha);background:transparent;padding:8px 2px;font-size:16px;width:100%}
 textarea{border:1px solid var(--linha);resize:vertical;min-height:90px;line-height:1.6;padding:8px}
 .box{appearance:none;width:24px;height:24px;border:1.5px solid var(--tinta);background:var(--card);flex:none;margin:0;display:grid;place-content:center}
 .box:checked::after{content:"";width:12px;height:12px;background:var(--tinta)}
@@ -156,6 +156,7 @@ textarea{border:1px solid var(--linha);resize:vertical;min-height:90px;line-heig
 .rtr{border-bottom:1px solid var(--linha);padding:6px 0;display:grid;gap:4px}.rtr .pill{min-height:32px;font-size:12px;padding:3px 9px}.fxl{display:grid;gap:2px}.fxr{border-bottom:1px solid var(--linha);padding:4px 0;display:grid;gap:2px}.fxr .row{flex-wrap:wrap}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.dw{min-width:0;display:grid;gap:4px}.dw.big{grid-column:span 2}.dw>.card,.dw>.quote{margin:0}.dctl{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--cinza)}.dctl span{flex:1}.dctl button{min-width:36px;min-height:32px;border:1px solid var(--linha);background:var(--card)}
 @media(max-width:1100px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.dgrid{grid-template-columns:minmax(0,1fr)}.dw.big{grid-column:auto}}
+#lock[hidden]{display:none!important}#lock{position:fixed;inset:0;z-index:50;background:var(--papel);display:grid;place-items:center;padding:20px;overflow:auto}body.locked>:not(#lock):not(script){display:none!important}.lkc{max-width:440px;width:100%;background:var(--card);border:1px solid var(--linha);padding:24px;display:grid;gap:10px}.lkc h1{font-family:'Bodoni Moda',serif;font-weight:500;font-size:34px;margin:0}.lkc label{display:grid;gap:2px;font-size:13px;color:var(--cinza)}.lkc form{display:grid;gap:10px}.lke{color:#B5524A;font-size:13px;margin:0;min-height:1em}.lkw{border-left:3px solid var(--manI);padding:6px 10px;font-size:13px;background:var(--man)}.lkck{display:flex!important;gap:6px;align-items:center}.lkc details summary{cursor:pointer;font-size:13px;color:var(--cinza);min-height:36px;display:flex;align-items:center}.lkimp{display:grid;gap:8px;margin:6px 0}.lockb{background:none;border:0;font-size:18px;min-width:44px;min-height:44px;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.dot,.pill,.cup,.box{transition:background .15s}}
 
 /* camada 2 · saúde e autocuidado */
@@ -225,17 +226,76 @@ input.pal{font:400 40px/1.2 'Bodoni Moda',serif;text-align:center;border-bottom:
 <div class="app">
 <header class="top">
 <a href="#inicio" data-r="inicio">Início</a><a href="#hoje" data-r="hoje">Hoje</a><a href="#semana" data-r="semana">Semana</a><a href="#mes" data-r="mes">Mês</a><a href="#agenda" data-r="agenda">Agenda</a><a href="#objetivos" data-r="objetivos">Objetivos</a><a href="#tarefas" data-r="tarefas">Tarefas</a><a href="#despejo" data-r="despejo">Despejo</a><a href="#saude" data-r="saude">Saúde</a><a href="#colecoes" data-r="colecoes">Coleções</a>
-<span style="margin-left:auto"></span><span id="sy" class="sy" hidden></span><a href="#definicoes" data-r="definicoes" aria-label="Definições" title="Definições">⚙</a><a href="#reset" data-r="reset" class="reset">↺ Reset</a>
+<span style="margin-left:auto"></span><span id="sy" class="sy" hidden></span><a href="#definicoes" data-r="definicoes" aria-label="Definições" title="Definições">⚙</a><button class="lockb" data-lock aria-label="Bloquear" title="Bloquear">🔒</button><a href="#reset" data-r="reset" class="reset">↺ Reset</a>
 </header>
 <main id="view" aria-live="polite"><p>A carregar…</p></main>
 <nav class="rail" aria-label="Meses" id="rail"></nav>
 </div>
+<div id="lock" hidden></div>
 <script>
-{
+/* ——— cofre: palavra-passe, dados cifrados (AES-GCM 256, PBKDF2-SHA256 600 000) e bloqueio automático ——— */
+(()=>{
+const K1='planner2027.v1',K2='planner2027.cofre',KM='planner2027.meta',IT=600000,te=new TextEncoder(),td=new TextDecoder();
+const b64=u=>{const a=new Uint8Array(u);let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const FR=['12345678','123456789','1234567890','password','palavrapasse','qwertyuiop','abcdefghij','benfica','sporting','portugal','planner','patricia'];
+const forte=p=>{if(p.length<10)return 'Usa pelo menos 10 caracteres. Uma frase curta é fácil de lembrar e difícil de adivinhar (ex.: «cha-de-cidreira-no-comboio»).';const l=p.toLowerCase();if(new Set(p).size<5||FR.some(w=>l.includes(w)&&l.length<w.length+4)||/^(\d+|[a-z]+)$/i.test(p)&&p.length<14)return 'Essa é fácil de adivinhar. Junta palavras, números ou sinais.';return ''};
+const meta=()=>{try{return JSON.parse(ls.get(KM))||{}}catch(e){return{}}},setMeta=o=>ls.set(KM,JSON.stringify(Object.assign(meta(),o)));
+const stored=()=>{try{return JSON.parse(ls.get(K2))}catch(e){return null}};
+async function derive(pw,salt,it){const b=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,salt,it,obj){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(obj)));return{app:'planner2027',formato:1,kdf:'PBKDF2-SHA256',it,salt:b64(salt),iv:b64(iv),ct:b64(ct),data:new Date().toISOString()}}
+async function unseal(env,pw){if(!env||env.app!=='planner2027'||!env.ct)throw new Error('formato');const salt=ub(env.salt),it=env.it||IT,key=await derive(pw,salt,it);let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(env.iv)},key,ub(env.ct))}catch(e){throw new Error('senha')}return{key,salt,it,data:JSON.parse(td.decode(pt))}}
+let K=null,SALT=null,ITER=IT,seq=0,last=Promise.resolve();
+const DEMO=/claude|anthropic/i.test(location.hostname);
+const V=window.VAULT={meta,setMeta,unseal,forte,demo:DEMO,
+ save(S){if(DEMO){ls.set(K1,JSON.stringify(S));return Promise.resolve()}if(!K)return Promise.resolve();const my=++seq;last=seal(K,SALT,ITER,S).then(e=>{if(my===seq&&!ls.set(K2,JSON.stringify(e))&&V.onErr)V.onErr()});return last},
+ flush:()=>last,
+ lock(){if(V.beforeLock)try{V.beforeLock()}catch(e){}Promise.resolve(last).finally(()=>location.reload())},
+ exportar:S=>seal(K,SALT,ITER,S),
+ async change(cur,nw,S){try{await unseal(stored(),cur)}catch(e){return false}const salt=crypto.getRandomValues(new Uint8Array(16));K=await derive(nw,salt,IT);SALT=salt;ITER=IT;seq++;ls.set(K2,JSON.stringify(await seal(K,SALT,ITER,S)));return true}};
+const box=document.getElementById('lock'),$=s=>box.querySelector(s),body=document.body;
+const shw='<label class="lkck"><input type="checkbox" data-shw> Mostrar</label>';
+const impHTML=t=>`<div class="lkimp"><p class="note">${t}</p><label>Ficheiro da cópia<input type="file" id="lkfile" accept=".json,application/json"></label><label>Palavra-passe da cópia<input type="password" id="lkp3" autocomplete="current-password"></label><button type="button" class="btn" id="lkimp">Repor a cópia</button></div>`;
+const card=h=>`<div class="lkc"><p class="hand">Planner 2027</p>${h}</div>`;
+let modo='';
+function ver(m){modo=m;body.classList.add('locked');box.hidden=false;
+ if(m==='abrir')box.innerHTML=card(`<h1>Olá de novo</h1><p class="note">Escreve a tua palavra-passe para abrir o planner.</p><form id="lkf"><label>Palavra-passe<input type="password" id="lkp1" autocomplete="current-password"></label>${shw}<p class="lke" role="alert"></p><button class="btn dark">Desbloquear</button></form>
+ <details><summary>Esqueci-me da palavra-passe</summary><p class="note">Ninguém a consegue recuperar, nem eu: é isso que protege os teus dados. Tens duas saídas:</p><p class="note"><b>1.</b> Repor uma cópia de segurança cifrada (precisas da palavra-passe dessa cópia).</p>${impHTML('')}<p class="note"><b>2.</b> Se tinhas a sincronização ligada, apaga os dados deste aparelho, cria uma palavra-passe nova e entra outra vez na sincronização com a palavra-passe de sincronização. Os dados voltam da nuvem.</p><div id="lkzw"><button type="button" class="btn" id="lkz">Apagar os dados deste aparelho</button></div></details>`);
+ else if(m==='sem')box.innerHTML=card(`<h1>Não dá para abrir aqui</h1><p class="note">Este navegador não consegue cifrar os dados. Abre o planner no Chrome, Samsung Internet, Edge, Safari ou Firefox atualizados.</p>`);
+ else box.innerHTML=card(`<h1>${m==='migrar'?'Vamos proteger o teu planner':'Bem-vinda ao Planner 2027'}</h1><p class="note">${m==='migrar'?'Os teus dados vão passar a ficar cifrados com uma palavra-passe.':'Começa por criar uma palavra-passe.'} Tudo o que escreves (saúde, emoções, diário, finanças, família) fica cifrado neste aparelho e nas cópias. Sem ela ninguém consegue ler, nem quem pegue no tablet.</p><p class="lkw"><b>Importante:</b> não há forma de recuperar a palavra-passe. Guarda-a num gestor de palavras-passe ou num papel em casa.</p><form id="lkf"><label>Palavra-passe (mín. 10 caracteres)<input type="password" id="lkp1" autocomplete="new-password"></label><label>Repete a palavra-passe<input type="password" id="lkp2" autocomplete="new-password"></label>${shw}<p class="lke" role="alert"></p><button class="btn dark">Criar palavra-passe e continuar</button></form>${m==='novo'?`<details><summary>Já tenho uma cópia de segurança</summary>${impHTML('Repõe uma cópia cifrada. Fica com a palavra-passe dessa cópia.')}</details>`:''}`);
+ const f=$('#lkp1');if(f)setTimeout(()=>f.focus(),50)}
+const busy=(b,on,t)=>{if(!b)return;b.disabled=on;if(t)b.textContent=t};
+box.addEventListener('change',e=>{if(e.target.dataset.shw!==undefined)box.querySelectorAll('#lkf input[type=password],#lkf input[data-pw]').forEach(i=>{i.type=e.target.checked?'text':'password';i.dataset.pw=1})});
+box.addEventListener('submit',async e=>{e.preventDefault();const b=$('#lkf .btn'),p1=$('#lkp1').value,msg=t=>{$('.lke').textContent=t};
+ if(modo==='abrir'){const M=meta(),w=(M.fu||0)-Date.now();if(w>0)return msg('Demasiadas tentativas erradas. Espera '+(w>90000?Math.ceil(w/60000)+' minutos':Math.ceil(w/1000)+' segundos')+' e tenta outra vez.');busy(b,true,'A abrir…');
+  try{const r=await unseal(stored(),p1);K=r.key;SALT=r.salt;ITER=r.it;setMeta({fx:0,fu:0});go(r.data)}catch(x){if(x.message==='senha'){const n=(meta().fx||0)+1;setMeta({fx:n,fu:n>=5?Date.now()+Math.min(30000*2**(n-5),3600000):0});msg(n>=5?'Palavra-passe errada. Por segurança, espera um bocadinho antes de tentar de novo.':'Palavra-passe errada.')}else msg('Os dados guardados estão danificados. Repõe uma cópia de segurança.');busy(b,false,'Desbloquear')}return}
+ const p2=$('#lkp2').value;{const f=forte(p1);if(f)return msg(f)}if(p1!==p2)return msg('As duas palavras-passe não são iguais.');
+ busy(b,true,'A preparar…');SALT=crypto.getRandomValues(new Uint8Array(16));ITER=IT;K=await derive(p1,SALT,IT);
+ let d={};if(modo==='migrar'){try{d=JSON.parse(ls.get(K1))||{}}catch(x){}}
+ if(!ls.set(K2,JSON.stringify(await seal(K,SALT,ITER,d)))){msg('Não consegui guardar neste navegador. Confirma que não estás numa janela privada.');busy(b,false,'Criar palavra-passe e continuar');return}
+ ls.del(K1);go(d)});
+box.addEventListener('click',async e=>{const t=e.target;
+ if(t.id==='lkimp'){const w=t.closest('.lkimp'),m=w.querySelector('.note'),fi=$('#lkfile').files[0],pw=$('#lkp3').value,say=x=>{m.textContent=x;m.setAttribute('role','alert')};if(!fi)return say('Escolhe primeiro o ficheiro da cópia.');if(fi.size>50e6)return say('Este ficheiro é grande demais para ser uma cópia do planner.');busy(t,true,'A abrir a cópia…');
+  try{const r=await unseal(JSON.parse(await fi.text()),pw);K=r.key;SALT=r.salt;ITER=r.it;ls.set(K2,JSON.stringify(await seal(K,SALT,ITER,r.data)));ls.del(K1);setMeta({fx:0,fu:0});go(r.data)}catch(x){say(x.message==='senha'?'A palavra-passe não corresponde a esta cópia.':'Este ficheiro não é uma cópia cifrada do planner.');busy(t,false,'Repor a cópia')}}
+ else if(t.id==='lkz'){$('#lkzw').innerHTML='<p class="lkw">Isto apaga todos os dados do planner neste aparelho. Escreve APAGAR para confirmar.</p><input id="lkzc" aria-label="Escreve APAGAR para confirmar"><button type="button" class="btn" id="lkzok" style="margin-top:6px">Apagar e começar do zero</button>'}
+ else if(t.id==='lkzok'){if(($('#lkzc').value||'').trim().toUpperCase()==='APAGAR'){ls.del(K2);ls.del(K1);setMeta({fx:0,fu:0});ver('novo')}else $('#lkzc').focus()}});
+let ult=Date.now();
+function go(d){box.hidden=true;box.innerHTML='';body.classList.remove('locked');
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
+ ['pointerdown','keydown','wheel','touchstart'].forEach(n=>addEventListener(n,()=>{ult=Date.now()},{passive:true,capture:true}));
+ const chk=()=>{const m=+(meta().auto??10);if(m>0&&Date.now()-ult>m*60000)V.lock()};setInterval(chk,20000);let oc=0;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){oc=Date.now();return}const h=+(meta().hid??5);if(h>0&&oc&&Date.now()-oc>h*60000)return V.lock();chk()});
+ window.APP(d||{})}
+window.addEventListener('DOMContentLoaded',()=>{if(DEMO){let d={};try{d=JSON.parse(ls.get(K1))||{}}catch(x){}window.APP(d);return}if(!(window.crypto&&crypto.subtle))ver('sem');else if(stored())ver('abrir');else ver(ls.get(K1)?'migrar':'novo')});
+})();
+</script>
+
+<script>
+window.APP=function(D0){
 const K='planner2027.v1';
-const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+const ld=()=>D0||{};
 let S=ld(); S.days=S.days||{}; S.tasks=S.tasks||null; S.strokes=S.strokes||{};S.meds=S.meds||[{id:'vit',n:'Suplemento vitamínico',t:'diário'}];S.cfg=Object.assign({cyc:28,per:5,last:''},S.cfg||{});
-const store=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{store();sySaved();const s=document.getElementById('saved');if(s)s.textContent='Guardado '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}catch(e){}},300)};
+const store=()=>{VAULT.save(S)};let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{store();sySaved();const s=document.getElementById('saved');if(s)s.textContent='Guardado '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}catch(e){}},300)};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let cur=new Date();cur.setHours(12,0,0,0);
@@ -1633,12 +1693,15 @@ async function syOff(){const b=document.querySelector('[data-a=syoff]');if(!b.da
 function syCfgX(){fbSet(null);SYN.fb=null;SYN.ld=null;SYN.u=undefined;syDraw()}
 async function syOut(){try{if(SYN.fb)await SYN.fb.logout()}catch(e){}SYN.u=null;SYN.man=undefined;syDraw()}
 function syAct(a){if(a==='syconf')syConf();else if(a==='sylogin')syLogin();else if(a==='sylink')syLink();else if(a==='synow')syRun(true);else if(a==='syoff')syOff();else if(a==='sycfgx')syCfgX();else if(a==='syout')syOut();else return false;return true}
-function definicoes(){setTimeout(syPrep,0);return `<div class="head"><h1>Definições</h1></div><div class="three"><div class="col">${card('lav','Sincronizar entre aparelhos','<div id="syn" class="in" style="padding:0">'+synHTML()+'</div>')}</div><div class="col">${card('nev','Cópia de segurança',`<p class="note">Guarda um ficheiro com todos os teus dados. Útil antes de mudar de tablet.</p><div class="row"><button class="btn" data-a="exp">Descarregar cópia (.json)</button><label class="btn">Repor cópia<input type="file" id="imp" accept="application/json" hidden></label></div><p id="impm" class="note"></p>`)}</div><div class="col">${card('nev','Sobre',`<p class="note">Planner Pessoal 2027 · funciona sem internet depois de instalado. Para instalar no tablet: menu do Chrome → Adicionar ao ecrã principal.</p>`)}</div></div>`}
+function definicoes(){setTimeout(syPrep,0);return `<div class="head"><h1>Definições</h1></div><div class="three"><div class="col">${card('lav','Sincronizar entre aparelhos','<div id="syn" class="in" style="padding:0">'+synHTML()+'</div>')}</div><div class="col">${card('nev','Cópia de segurança cifrada',`<p class="note">Um ficheiro com todos os teus dados, cifrado com a tua palavra-passe. Faz uma por mês e antes de mudar de tablet. ${VAULT.meta().bk?'Última: '+new Date(VAULT.meta().bk).toLocaleDateString('pt-PT')+'.':'Ainda não fizeste nenhuma.'}</p><div class="row"><button class="btn dark" data-a="exp">Descarregar cópia cifrada</button></div><p class="note" style="margin-top:10px">Repor uma cópia: escreve a palavra-passe com que foi feita e escolhe o ficheiro.</p><input type="password" id="imppw" placeholder="palavra-passe da cópia" autocomplete="off"><label class="btn" style="display:inline-block;margin-top:6px">Escolher cópia<input type="file" id="imp" accept="application/json,.json" hidden></label><p id="impm" class="note"></p>`)}
+${card('lav','Segurança',`<p class="note">Os dados deste aparelho estão cifrados (AES-256). A sincronização também vai cifrada: o Firebase só guarda texto ilegível.</p><div class="row"><button class="btn dark" data-a="lock">🔒 Bloquear agora</button></div><label class="lbl"><b>Bloquear sem uso</b><select data-vm="auto" style="width:auto">${[[5,'5 min'],[10,'10 min'],[30,'30 min'],[0,'nunca']].map(([v,l])=>`<option value="${v}"${+(VAULT.meta().auto??10)===v?' selected':''}>${l}</option>`).join('')}</select></label><label class="lbl"><b>Ao sair da app</b><select data-vm="hid" style="width:auto">${[[1,'bloquear após 1 min'],[5,'após 5 min'],[15,'após 15 min'],[0,'não bloquear']].map(([v,l])=>`<option value="${v}"${+(VAULT.meta().hid??5)===v?' selected':''}>${l}</option>`).join('')}</select></label><details style="margin-top:8px"><summary class="note">Mudar a palavra-passe</summary><input type="password" id="pw0" placeholder="palavra-passe atual" autocomplete="current-password"><input type="password" id="pw1" placeholder="nova (mín. 10 caracteres)" autocomplete="new-password"><input type="password" id="pw2" placeholder="repete a nova" autocomplete="new-password"><button class="btn" data-a="pwchg" style="margin-top:6px">Mudar</button><p class="note" id="pwm"></p></details>`)}</div><div class="col">${card('nev','Sobre',`<p class="note">Planner Pessoal 2027 · funciona sem internet depois de instalado. Para instalar no tablet: menu do Chrome → Adicionar ao ecrã principal.</p>`)}</div></div>`}
 SYN={dev:syDev(),st:{}};
 if(window.PWA){addEventListener('online',()=>syRun());document.addEventListener('visibilitychange',()=>{if(!document.hidden)syRun();else if(S._sync&&S._sync.dirty)syRun()});setInterval(()=>{if(!document.hidden)syRun()},120000);if(S._sync&&S._sync.sk){syStat('run');setTimeout(()=>syRun(),1200)}}
 V2.addEventListener('focusout',()=>{if(SYN&&SYN.redraw){setTimeout(()=>{const a=document.activeElement;if(!(a&&V2.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))){SYN.redraw=false;render()}},50)}});
-V2.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(syAct(b.dataset.a))return;if(b.dataset.a==='exp'){const bl=new Blob([JSON.stringify(Object.assign({},S,{_sync:undefined}),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='planner2027-'+key(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}});
-V2.addEventListener('change',e=>{if(e.target.id!=='imp')return;const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||typeof o.days!=='object')throw 0;const sy=S._sync;for(const k of Object.keys(S))delete S[k];Object.assign(S,o);if(sy)S._sync=sy;S.days=S.days||{};S.weeks=S.weeks||{};S.strokes=S.strokes||{};S.tasks=S.tasks||[];save();document.getElementById('impm').textContent='Cópia reposta.'}).catch(()=>{document.getElementById('impm').textContent='Este ficheiro não é uma cópia do planner.'})});
+V2.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(syAct(b.dataset.a))return;if(b.dataset.a==='exp'){if(VAULT.demo){document.getElementById('impm').textContent='Na pré-visualização não há cópias. Usa a app instalada.';return}VAULT.exportar(Object.assign({},S,{_sync:undefined})).then(env=>{const bl=new Blob([JSON.stringify(env)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='planner2027-'+key(new Date())+'.cifrada.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);VAULT.setMeta({bk:new Date().toISOString()});document.getElementById('impm').textContent='Cópia cifrada descarregada. Só abre com a tua palavra-passe atual.'})}
+ else if(b.dataset.a==='lock')VAULT.lock();
+ else if(b.dataset.a==='pwchg'){const g=id=>document.getElementById(id).value,m=document.getElementById('pwm'),a=g('pw0'),n1=g('pw1'),n2=g('pw2');const f=VAULT.forte(n1);if(f){m.textContent=f;return}if(n1!==n2){m.textContent='As duas palavras-passe novas não são iguais.';return}m.textContent='A mudar…';clearTimeout(saveT);VAULT.change(a,n1,S).then(ok=>{m.textContent=ok?'Palavra-passe mudada. As cópias antigas continuam a abrir com a palavra-passe antiga.':'A palavra-passe atual não está certa.';if(ok)['pw0','pw1','pw2'].forEach(i=>document.getElementById(i).value='')})}});
+V2.addEventListener('change',e=>{if(e.target.id!=='imp')return;const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o0=JSON.parse(t);return o0&&o0.app==='planner2027'?VAULT.unseal(o0,document.getElementById('imppw').value).then(r=>r.data).catch(x=>{document.getElementById('impm').textContent=x.message==='senha'?'Escreve primeiro, no campo acima, a palavra-passe com que esta cópia foi feita.':'Este ficheiro não é uma cópia do planner.';throw 1}):o0}).then(o=>{if(!o||typeof o.days!=='object')throw 0;const sy=S._sync;for(const k of Object.keys(S))delete S[k];Object.assign(S,o);if(sy)S._sync=sy;S.days=S.days||{};S.weeks=S.weeks||{};S.strokes=S.strokes||{};S.tasks=S.tasks||[];save();document.getElementById('impm').textContent='Cópia reposta.'}).catch(x=>{if(x!==1)document.getElementById('impm').textContent='Este ficheiro não é uma cópia do planner.'})});
 
 V.definicoes=definicoes;
 document.getElementById('rail').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;cur=new Date(cur.getFullYear(),+b.dataset.rm,1,12);if(location.hash.startsWith('#mes'))render();else location.hash='mes'});
@@ -1690,9 +1753,11 @@ V2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  else if(D.don)X.on.push(D.don);
  else if('dbaixa' in D){const on=D.dbaixa==='1',A=ag();if(on&&!X.baixa){X.fz=!A.foco;A.foco=true}if(!on&&X.baixa){if(X.fz)A.foco=false;X.fz=false}X.baixa=on;dEdit=false}
  save();render()});
+V2.addEventListener('change',e=>{const t=e.target;if(t.dataset.vm)VAULT.setMeta({[t.dataset.vm]:+t.value})});
+VAULT.beforeLock=()=>{clearTimeout(saveT);store()};document.querySelector('[data-lock]').onclick=()=>VAULT.lock();if(VAULT.demo)document.querySelector('[data-lock]').hidden=true;VAULT.onErr=()=>{const s=document.getElementById('saved');if(s)s.textContent='⚠ Não consegui guardar: o armazenamento está cheio?'};
 addEventListener('hashchange',render);render();
 if(window.PWA&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+};
 </script>
 </body>
 </html>
