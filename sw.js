@@ -1,5 +1,5 @@
 /* Planner 2027 — service worker (funcionamento sem internet) */
-const VERSAO='p27-1.5.3';
+const VERSAO='p27-1.5.4';
 const NUCLEO=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const EXTRA='p27-extra';
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(NUCLEO.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
