@@ -648,10 +648,10 @@ const fs=(k,i)=>{const d=S.days[k];return d&&d.mood!=null?FACES[d.mood][0]:''};
 function semana(){const w=week(),k0=wkKey(),today=key(new Date());const ks=[0,1,2,3,4,5,6].map(i=>shift(k0,i));
  const B=[['manha','Manhã','comboio e escola','manhã calma','azu'],['tarde','Tarde','escola e comboio','passeio / casa','azu'],['fim','Fim de tarde','família','família','ros'],['noite','Noite','autocuidado','autocuidado','lav']];
  const top=`<section class="card man" style="margin-bottom:14px"><h2><i></i>Top 3 da semana<span class="note" style="margin-left:auto">a âncora chega para a semana valer</span></h2><div class="in wtop">${w.g.map((g,i)=>`<div class="wg"><label class="task${g.d?' done':''}${i===0?' anc':''}"><input type="checkbox" class="box" data-wchk="${i}" ${g.d?'checked':''}><input type="text" data-wk="${i}" value="${esc(g.t)}" placeholder="${i===0?'Âncora: se for só esta, a semana valeu':'Objetivo '+(i+1)}"></label><div class="wd">${'STQQSSD'.split('').map((l,j)=>`<button class="${g.p[j]?'on':''}" data-wp="${i}.${j}" aria-label="${DN[j]}">${l}</button>`).join('')}</div></div>`).join('')}</div></section>`;
- const grid=`<div class="wgrid"><div></div>${ks.map((k,i)=>{const x=kd(k);return `<button class="dh${i>4?' we':''}${k===today?' now':''}" data-day="${k}"><b>${x.getDate()}</b>${DN[i]}</button>`}).join('')}
- ${B.map(([b,n,s1,s2,c])=>`<div class="bl ${c}"><i></i>${n}<em>${s1}</em></div>${ks.map((k,i)=>`<textarea class="cell${i>4?' we':''}" data-dk="${k}|bl.${b}" aria-label="${n} ${DN[i]}" placeholder="${i>4&&s2!==s1?s2:''}">${esc(S.days[k]?.bl?.[b]||'')}</textarea>`).join('')}`).join('')}
+ const grid=`<div class="wgrid"><div></div>${ks.map((k,i)=>{const x=kd(k);return `<button class="dh${offDay(k)?' we':''}${k===today?' now':''}" data-day="${k}"><b>${x.getDate()}</b>${DN[i]}${offDay(k)==='fer'?'<span class="note" style="display:block;font-size:10px">feriado</span>':''}</button>`}).join('')}
+ ${B.map(([b,n,s1,s2,c],bi2)=>`<div class="bl ${c}"><i></i>${n}<em>${s1}</em></div>${ks.map((k,i)=>{const o=offDay(k);return `<textarea class="cell${o?' we':''}" data-dk="${k}|bl.${b}" aria-label="${n} ${DN[i]}" placeholder="${o?BLF[o][bi2][2]:''}">${esc(S.days[k]?.bl?.[b]||'')}</textarea>`}).join('')}`).join('')}
  <div class="bl lav"><i></i>Como estou</div>${ks.map(k=>{const d=S.days[k];return `<button class="ce" data-day="${k}">${d?`${d.mood!=null?FACES[d.mood][0]:'·'}<br><span>${d.wb?d.wb+'/10':''}${d.sono?' · '+esc(d.sono)+' h':''}</span>`:'<span>check-in</span>'}</button>`}).join('')}</div>
- <p class="note" style="margin-top:8px">Escreve o que cabe, não o que devias. Um bloco vazio é descanso. Os blocos são os mesmos do ecrã Hoje.</p>`;
+ <p class="note" style="margin-top:8px">Escreve o que cabe, não o que devias. Um bloco vazio é descanso. Os blocos são os mesmos do ecrã Hoje. Ao fim de semana e nos feriados não há comboio nem escola: os blocos mudam de ritmo.</p>`;
  return wkHead('Semana','Foco e logística','logistica')+top+grid}
 const CP=[['fr','Frescos'],['me','Mercearia'],['ca','Casa e higiene'],['fa','Farmácia e outros']];
 function logistica(){const w=week(),k0=wkKey();const ks=[0,1,2,3,4,5,6].map(i=>shift(k0,i));const dv=(k,f)=>S.days[k]?.[f];
@@ -665,12 +665,23 @@ function logistica(){const w=week(),k0=wkKey();const ks=[0,1,2,3,4,5,6].map(i=>s
 
 function weekCard(){const w=week(),k=wkKey(),mon=kd(k),sun=kd(shift(k,6)),ti=(cur.getDay()+6)%7;const f=x=>x.toLocaleDateString('pt-PT',{day:'numeric',month:'short'});
  return card('man','Objetivos da semana',`<p class="note">${f(mon)} a ${f(sun)} · toca no quadrado do dia em que avançaste</p>${w.g.map((g,i)=>`<div class="wg"><label class="task${g.d?' done':''}${i===0?' anc':''}"><input type="checkbox" class="box" data-wchk="${i}" ${g.d?'checked':''}><input type="text" data-wk="${i}" value="${esc(g.t)}" placeholder="${i===0?'Objetivo âncora da semana':'Objetivo '+(i+1)}"></label><div class="wd">${'STQQSSD'.split('').map((l,j)=>`<button class="${g.p[j]?'on':''}${j===ti?' today':''}" data-wp="${i}.${j}" aria-label="Dia ${j+1}">${l}</button>`).join('')}<span class="note">${g.p.filter(Boolean).length}/7</span></div></div>`).join('')}`)}
+
+const OFFH=new Set(['Ano Novo','Dia da Liberdade','Dia do Trabalhador','Dia de Portugal','Santo António (Lisboa)','Assunção','Implantação da República','Todos os Santos','Restauração','Imaculada Conceição','Natal','Carnaval (tolerância)','Sexta-feira Santa','Corpo de Deus']);
+const offDay=k=>{const x=kd(k),w=x.getDay();if(w===0||w===6)return w===6?'sab':'dom';const h=hols(x.getFullYear())[k];return h&&OFFH.has(h)?'fer':''};
+const BLW=[['manha','Manhã','comboio e escola',''],['tarde','Tarde','escola e comboio',''],['fim','Fim de tarde','família',''],['noite','Noite','autocuidado','']];
+const BLF={sab:[['manha','Manhã','devagar, sem relógio','pequeno-almoço sem pressa'],['tarde','Tarde','família e rua','1 coisa com os miúdos'],['fim','Fim de tarde','casa e descanso','20 min de casa em equipa, com música'],['noite','Noite','autocuidado','um mimo só meu']],
+ dom:[['manha','Manhã','devagar, sem relógio','pequeno-almoço sem pressa'],['tarde','Tarde','família e rua','passeio, visita, natureza'],['fim','Fim de tarde','reset de domingo','10 min: ver a semana, ementas, mochilas'],['noite','Noite','preparar segunda','roupa, lancheiras, deitar cedo']],
+ fer:[['manha','Manhã','devagar, sem relógio','dia sem comboio'],['tarde','Tarde','família e rua','1 coisa com os miúdos'],['fim','Fim de tarde','casa e descanso','só o que apetece'],['noite','Noite','autocuidado','um mimo só meu']]};
+const blocos=k=>{const o=offDay(k);return o?BLF[o]:BLW};
+function fimCard(k){const o=offDay(k);if(!o)return '';const nm=o==='sab'?'Sábado':o==='dom'?'Domingo':hols(kd(k).getFullYear())[k];
+ const L=o==='dom'?[['logistica','Reset de domingo · 10 min'],['logistica','Pergunta da semana'],['refeicoes','Ementas da semana'],['compras','Compras mestre']]:[['momentos','Dá-me uma ideia para os miúdos'],['casa-rotina','Casa: 20 min em equipa'],['compras','Compras mestre'],['estante','Ler por prazer']];
+ return card('ros',nm+' · sem comboio nem escola',`<p class="note">Hoje o dia é teu e da família. Não tens de o encher.</p><div class="row">${L.map(([h,t])=>`<a class="btn" href="#${h}" style="text-decoration:none;font-size:14px">${t}</a>`).join('')}</div>`)}
 function hoje(){const d=day();
 return `<div class="head"><h1>Hoje</h1>${dateBar()}<span class="saved" id="saved"></span></div>${quote()}
 <div class="grid">
 <div class="col">
 ${card('man','Top 3 do dia',tk('top.0',d.top[0],'Âncora: se for só esta, o dia valeu','anc')+tk('top.1',d.top[1],'Segunda')+tk('top.2',d.top[2],'Terceira'))}
-${card('azu','O meu dia',[['manha','Manhã','comboio e escola'],['tarde','Tarde','escola e comboio'],['fim','Fim de tarde','família'],['noite','Noite','autocuidado']].map(([k,a,b])=>`<div class="slot"><span>${a}<em>${b}</em></span><textarea data-k="bl.${k}" rows="2">${esc(d.bl[k])}</textarea></div>`).join(''))}
+${fimCard(key(cur))}${card(offDay(key(cur))?'ros':'azu',offDay(key(cur))?'O meu dia · ritmo de fim de semana':'O meu dia',blocos(key(cur)).map(([k,a,b,ph])=>`<div class="slot"><span>${a}<em>${b}</em></span><textarea data-k="bl.${k}" rows="2" placeholder="${ph}">${esc(d.bl[k])}</textarea></div>`).join(''))}
 ${cicloCard(d)}
 ${card('men','Medicação e suplementos',medList(d))}
 </div>
